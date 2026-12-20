@@ -109,8 +109,15 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 <style>
 .greet{white-space:pre-line;line-height:2.2;font-size:17px}
 </style>
-<section id="invitation" class="obs">
+<style>.vD{position:relative;overflow:hidden}.vD .wash{position:absolute;border-radius:50%;filter:blur(38px);opacity:.75;pointer-events:none}
+.vD .w1{width:260px;height:220px;left:-60px;top:70px;background:#f6dfa0}.vD .w2{width:240px;height:240px;right:-70px;top:230px;background:#f3cfc4}.vD .w3{width:200px;height:160px;left:30%;bottom:-40px;background:#e9e1b8}
+.vD>*:not(.wash){position:relative}.vD .script{font-size:40px;color:var(--tan);margin-bottom:20px}
+.vD .pt{position:absolute;width:12px;height:12px;border-radius:12px 0;background:#f0c8bd;opacity:.8}</style>
+<section id="invitation" class="obs vD">
+  <span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span>
+  <span class="pt" style="left:12%;top:22%;transform:rotate(20deg)"></span><span class="pt" style="right:14%;top:14%;transform:rotate(-30deg);background:#f4dc9c"></span><span class="pt" style="right:10%;bottom:18%;transform:rotate(60deg)"></span><span class="pt" style="left:8%;bottom:26%;transform:rotate(-10deg);background:#f4dc9c"></span>
   <p class="lbl">INVITATION</p>
+  <p class="script">Spring Day</p>
   <p class="greet it rv" data-k="greeting"></p>
 </section>
 
