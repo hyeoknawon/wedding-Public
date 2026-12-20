@@ -112,7 +112,8 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 <style>.vD{position:relative;overflow:hidden}.vD .wash{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;pointer-events:none}
 .vD .w1{width:260px;height:220px;left:-60px;top:70px;background:#f9e8bb}.vD .w2{width:240px;height:240px;right:-70px;top:230px;background:#f7dcd3}.vD .w3{width:200px;height:160px;left:30%;bottom:-40px;background:#efe9c9}
 .vD>*:not(.wash){position:relative}.vD .script{font-size:40px;color:var(--tan);margin-bottom:20px}
-.vD .pt{position:absolute;width:12px;height:12px;border-radius:12px 0;background:#f4d6cd;opacity:.75}.vD .wash{will-change:transform}
+.vD .pt{position:absolute;width:12px;height:12px;border-radius:12px 0;background:#f4d6cd;opacity:.75}.hl{font-style:inherit;font-weight:700;color:#c9776a;font-size:1.12em}
+.vD .wash{will-change:transform}
 .vD .w1{animation:dr1 8s ease-in-out infinite alternate}.vD .w2{animation:dr2 9.5s ease-in-out infinite alternate}.vD .w3{animation:dr3 7s ease-in-out infinite alternate}
 @keyframes dr1{50%{transform:translate(70px,90px) scale(1.15)}to{transform:translate(140px,30px) scale(.95)}}@keyframes dr2{50%{transform:translate(-80px,-70px) scale(1.2)}to{transform:translate(-130px,10px) scale(1)}}@keyframes dr3{50%{transform:translate(-60px,-60px) scale(.85)}to{transform:translate(50px,-90px) scale(1.1)}}
 .vD .pt{animation:sway 4.5s ease-in-out infinite alternate}
@@ -348,7 +349,7 @@ const INFO = {
   address: '경기도 성남시 수정구 설개로 39',
   address2: '(지번) 경기도 성남시 수정구 시흥동 63-5',
   tels: ['02-579-6165', '02-579-6166'],
-  greeting: '서로를 알아본 지 10년 하고도 봄,\n열 번의 사계절을 함께 지나\n다시 찾아온 봄날,\n우리의 새로운 1일을 시작합니다.\n\n새로운 첫날에 함께하시어\n오래도록 기억될 봄을 선물해 주시면 감사하겠습니다.',
+  greeting: '서로를 알아본 지 [10년] 하고도 봄,\n열 번의 사계절을 함께 지나\n[다시 찾아온 봄날,]\n우리의 새로운 [1일]을 시작합니다.\n\n새로운 첫날에 함께하시어\n오래도록 기억될 봄을 선물해 주시면 감사하겠습니다.',
   groomParents: { father: '전병운', mother: '이형민', rel: '아들' },
   brideParents: { father: '박해인', mother: '김선경', rel: '딸' },
   photos: ['main.jpg', 'cover.jpg'],
@@ -370,6 +371,7 @@ const INFO = {
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('[data-k]').forEach(el => el.textContent = INFO[el.dataset.k]);
+document.querySelectorAll('[data-k="greeting"]').forEach(el => { el.innerHTML = esc(INFO.greeting).replace(/\[(.+?)\]/g, '<em class="hl">$1</em>'); });
 
 const [Y, M, D] = INFO.date.split('-').map(Number);
 const wed = new Date(Y, M - 1, D);
