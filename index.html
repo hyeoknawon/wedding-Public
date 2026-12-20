@@ -112,7 +112,12 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 <style>.vD{position:relative;overflow:hidden}.vD .wash{position:absolute;border-radius:50%;filter:blur(38px);opacity:.75;pointer-events:none}
 .vD .w1{width:260px;height:220px;left:-60px;top:70px;background:#f6dfa0}.vD .w2{width:240px;height:240px;right:-70px;top:230px;background:#f3cfc4}.vD .w3{width:200px;height:160px;left:30%;bottom:-40px;background:#e9e1b8}
 .vD>*:not(.wash){position:relative}.vD .script{font-size:40px;color:var(--tan);margin-bottom:20px}
-.vD .pt{position:absolute;width:12px;height:12px;border-radius:12px 0;background:#f0c8bd;opacity:.8}</style>
+.vD .pt{position:absolute;width:12px;height:12px;border-radius:12px 0;background:#f0c8bd;opacity:.8}.vD .wash{will-change:transform}
+.vD .w1{animation:dr1 14s ease-in-out infinite alternate}.vD .w2{animation:dr2 17s ease-in-out infinite alternate}.vD .w3{animation:dr3 12s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(70px,50px) scale(1.18)}}@keyframes dr2{to{transform:translate(-60px,-40px) scale(1.22)}}@keyframes dr3{to{transform:translate(-50px,-36px) scale(.88)}}
+.vD .pt{animation:sway 7s ease-in-out infinite alternate}.vD .pt:nth-of-type(2){animation-duration:9s;animation-delay:-3s}.vD .pt:nth-of-type(3){animation-duration:8s;animation-delay:-5s}.vD .pt:nth-of-type(4){animation-duration:10s;animation-delay:-2s}
+@keyframes sway{from{translate:0 -6px;rotate:-12deg}to{translate:14px 16px;rotate:28deg}}
+</style>
 <section id="invitation" class="obs vD">
   <span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span>
   <span class="pt" style="left:12%;top:22%;transform:rotate(20deg)"></span><span class="pt" style="right:14%;top:14%;transform:rotate(-30deg);background:#f4dc9c"></span><span class="pt" style="right:10%;bottom:18%;transform:rotate(60deg)"></span><span class="pt" style="left:8%;bottom:26%;transform:rotate(-10deg);background:#f4dc9c"></span>
