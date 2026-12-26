@@ -58,7 +58,7 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .mm-wrap::before{left:0;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
 .mm-wrap::after{right:0;background:linear-gradient(270deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
 .mm-wrap.mm-l::before,.mm-wrap.mm-r::after{opacity:1}
-.mm-room{height:240px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a9c1dc transparent;cursor:grab;touch-action:pan-x}
+.mm-room{height:250px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a9c1dc transparent;cursor:grab;touch-action:pan-x}
 .mm-room::-webkit-scrollbar{height:6px}.mm-room::-webkit-scrollbar-thumb{background:#a9c1dc;border-radius:3px}
 .mm-strip{position:relative;height:240px;isolation:isolate}
 .mm-strip>canvas{position:absolute;left:0;top:0;width:100%;height:240px}
@@ -81,7 +81,12 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .mm-x{font:12px var(--px);color:#5d7fa6;background:none;border:0;padding:4px 2px;min-height:32px;cursor:pointer}
 .mm-ov{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:18px 10px;background:rgba(20,30,45,.55);overflow:auto}
 .mm-ov.mm-on{display:flex}
-.mm-ov .mm-frame{width:100%;max-width:440px;margin:auto}
+.mm-ov .mm-frame{width:100%;max-width:480px;margin:auto;padding:14px 5px 5px}
+.mm-ov .mm-in{padding:5px}
+.mm-ov .mm-dash{padding:6px 4px}
+.mm-ov .mm-top{margin-bottom:6px;padding:0 4px 4px}
+.mm-tr{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mm-ov{padding:18px 6px}
 .mm-md{position:fixed;inset:0;z-index:500;display:none;align-items:flex-end;justify-content:center;background:rgba(20,30,45,.45)}
 .mm-md.mm-on{display:flex}
 .mm-sheet{width:100%;max-width:480px;max-height:92svh;overflow:auto;background:#a9c1dc;border-radius:14px 14px 0 0;padding:10px 8px 0}
@@ -494,8 +499,7 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
   <div class="mm-frame">
     <div class="mm-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="mm-in"><div class="mm-dash">
-      <div class="mm-top"><b>♥ 혁 &amp; 나원의 미니룸</b><button class="mm-x" id="mmExit" aria-label="미니룸 나가기">✕ 나가기</button></div>
-      <div class="mm-ttl"><b>Mini Room</b><span>방명록 <span class="mm-cnt mm-total">0</span></span></div>
+      <div class="mm-top"><b>♥ 혁 &amp; 나원의 미니룸</b><span class="mm-tr">방명록 <span class="mm-cnt mm-total">0</span><button class="mm-x" id="mmExit" aria-label="미니룸 나가기">✕ 나가기</button></span></div>
       <div class="mm-wrap" id="mmWrap"><div class="mm-room" id="mmRoom"><div class="mm-strip" id="mmStrip"><canvas id="mmCv" width="340" height="120"></canvas><div id="mmStage"></div></div></div><span class="mm-note" id="mmNote" role="status"></span></div>
       <p class="mm-tip">◀ 옆으로 밀어서 구경하기 ▶ · 캐릭터를 누르면 글이 보여요</p>
             <button class="mm-btn mm-big" id="mmWrite">✎ 방명록 남기기</button>
@@ -956,7 +960,7 @@ drawStrip($('#mmThumb'), SEG);
 
 /* ===== guestbook ===== */
 let entries = [], loaded = false;
-const slot = k => [40 + k * 24, k % 2 ? 110 : 84];
+const slot = k => [40 + k * 24, k % 2 ? 104 : 80];
 const widthFor = n => Math.max(SEG * 2, Math.ceil((40 + n * 24 + 90) / SEG) * SEG);
 const setCount = () => document.querySelectorAll('.mm-total').forEach(e => e.textContent = entries.length);
 const mkWho = (e, tag) => {
