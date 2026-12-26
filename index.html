@@ -22,7 +22,7 @@
    PICTURE: 흑백으로 바꾼 웨딩사진이 첫 화면 전체를 채우고 아래로 브라운에 녹아듦
    COLOUR and TYPE: 짙은 브라운, 크림, 탄색 라벨; Pinyon Script + Gowun Batang 기울임 + Lato 자간 라벨
    LAYOUT: 480px 세로 한 줄, 상단 고정 바와 메뉴, 섹션 사이 넉넉한 여백 */
-/*THEME*/:root{color-scheme:light;--bg:#fcf8ef;--bg2:#f4ecdb;--bg3:#f8f1e2;--ink:#4a3f2e;--soft:#958871;--tan:#c19a52;--sun:#c26f5f;--day:#efdcae;--dayink:#4a3f2e;--page:#ece4d2;--hero-end:rgba(30,24,20,.62)}/*/THEME*/
+/*THEME*/:root{color-scheme:light;--bg:#f3f7fc;--bg2:#e5eef8;--bg3:#ecf2fa;--ink:#2e3b4c;--soft:#7a889b;--tan:#6f97bf;--sun:#c97a7a;--day:#cfe0f3;--dayink:#2e3b4c;--page:#e1e9f3;--hero-end:rgba(30,24,20,.62)}/*/THEME*/
 :root{--line:color-mix(in srgb,var(--ink) 12%,transparent);--chip:color-mix(in srgb,var(--ink) 8%,transparent);--edge:color-mix(in srgb,var(--ink) 22%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--page);scroll-behavior:smooth;scroll-padding-top:64px}
@@ -73,10 +73,9 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 
 <style>
 .hero{position:relative;overflow:hidden;text-align:center}
-.hero::after{content:"";display:block;height:120px;margin-top:-1px;background:linear-gradient(to bottom,rgb(105,99,84),color-mix(in srgb,rgb(105,99,84) 45%,var(--bg)) 35%,var(--bg))}
 .hero img{position:relative;display:block;width:100%;height:auto;animation:zoom 10s ease-out both}
 @keyframes zoom{from{transform:scale(1.1)}}
-.hero::before{content:'';position:absolute;inset:0 0 120px 0;z-index:1;background:linear-gradient(to bottom,rgba(60,40,25,.55),rgba(60,40,25,.35) 28%,rgba(60,40,25,0) 48%)}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(60,40,25,.55),rgba(60,40,25,.35) 28%,rgba(60,40,25,0) 48%)}
 .hero .txt{position:absolute;left:0;right:0;top:8%;z-index:2;padding:0 16px;animation:rise 1.8s ease .8s both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .hero .wd{font:400 13px/1 Lato,sans-serif;letter-spacing:.42em;color:rgba(239,230,214,.85)}
@@ -86,7 +85,8 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .hero .hvk{font:400 12px/1 Lato,'Gowun Batang',sans-serif;letter-spacing:.42em;color:rgba(239,230,214,.8);margin-top:8px;padding-left:.42em}
 .hero .kn{font-size:15px;letter-spacing:.2em;color:rgba(239,230,214,.86);margin-bottom:18px}
 .hero .when{font-size:16px;color:rgba(239,230,214,.86);line-height:1.8}
-.join{padding:96px 28px 72px}
+.join{padding:28px 28px 72px}
+.bow{display:block;width:150px;height:auto;margin:0 auto 56px}
 .join .script{font-size:46px;line-height:1.15;color:var(--ink)}
 .parents{margin-top:64px;display:grid;gap:14px;font-size:18px}
 .parents small{font-size:14px;color:var(--soft);margin:0 8px}
@@ -103,6 +103,13 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
   </div>
 </header>
 <section class="join obs">
+  <svg class="bow" viewBox="0 0 220 96" aria-hidden="true"><g fill="none" stroke="#6f97bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M104 34 C86 10 46 2 34 18 C24 32 52 46 104 38 Z" fill="#dce8f6"/>
+<path d="M116 34 C134 10 174 2 186 18 C196 32 168 46 116 38 Z" fill="#dce8f6"/>
+<path d="M44 20 C60 18 82 26 100 34 M176 20 C160 18 138 26 120 34" stroke-width="1"/>
+<path d="M104 40 C96 56 80 66 70 72 C62 77 58 84 62 92 L74 88 C72 82 76 78 82 74 C94 66 104 56 110 44 Z" fill="#dce8f6"/>
+<path d="M116 40 C124 56 140 66 150 72 C158 77 162 84 158 92 L146 88 C148 82 144 78 138 74 C126 66 116 56 110 44 Z" fill="#dce8f6"/>
+<rect x="101" y="29" width="18" height="14" rx="6" fill="#dce8f6"/></g></svg>
   <p class="script rv">Join us<br>for our wedding</p>
   <div class="parents it rv" id="parents"></div>
 </section>
@@ -111,7 +118,7 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .greet{white-space:pre-line;line-height:2.2;font-size:17px}
 </style>
 <style>.vD{position:relative;overflow:hidden}.vD .wash{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;pointer-events:none}
-.vD .w1{width:260px;height:220px;left:-60px;top:70px;background:#f9e8bb}.vD .w2{width:240px;height:240px;right:-70px;top:230px;background:#f7dcd3}.vD .w3{width:200px;height:160px;left:30%;bottom:-40px;background:#efe9c9}
+.vD .w1{width:260px;height:220px;left:-60px;top:70px;background:#d4e3f5}.vD .w2{width:240px;height:240px;right:-70px;top:230px;background:#f2dede}.vD .w3{width:200px;height:160px;left:30%;bottom:-40px;background:#e4e3f6}
 .vD>*:not(.wash){position:relative}.vD .script{font-size:40px;color:var(--tan);margin-bottom:20px}
 .vD .pt{position:absolute;width:12px;height:12px;border-radius:12px 0;background:#f4d6cd;opacity:.75}.hl{font-style:inherit;font-weight:700;color:#c9776a;font-size:1.12em}
 .vD .wash{will-change:transform}
@@ -122,7 +129,7 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 </style>
 <section id="invitation" class="obs vD">
   <span class="wash w1"></span><span class="wash w2"></span><span class="wash w3"></span>
-  <span class="pt" style="left:12%;top:22%;transform:rotate(20deg);background:#f4d6cd;width:12px;height:12px;animation-duration:4.5s;animation-delay:0s"></span><span class="pt" style="right:14%;top:14%;transform:rotate(-30deg);background:#f7e4b5;width:12px;height:12px;animation-duration:5.5s;animation-delay:-2s"></span><span class="pt" style="right:10%;bottom:18%;transform:rotate(60deg);background:#f4d6cd;width:12px;height:12px;animation-duration:5s;animation-delay:-3s"></span><span class="pt" style="left:8%;bottom:26%;transform:rotate(-10deg);background:#f7e4b5;width:12px;height:12px;animation-duration:6s;animation-delay:-1s"></span><span class="pt" style="left:30%;top:8%;transform:rotate(40deg);background:#f4d6cd;width:9px;height:9px;animation-duration:5.2s;animation-delay:-1.5s"></span><span class="pt" style="right:30%;top:40%;transform:rotate(-50deg);background:#f7e4b5;width:8px;height:8px;animation-duration:4.8s;animation-delay:-3.5s"></span><span class="pt" style="left:5%;top:52%;transform:rotate(15deg);background:#f4d6cd;width:10px;height:10px;animation-duration:5.8s;animation-delay:-2.5s"></span><span class="pt" style="right:5%;top:60%;transform:rotate(75deg);background:#f7e4b5;width:9px;height:9px;animation-duration:4.6s;animation-delay:-0.8s"></span><span class="pt" style="left:38%;bottom:8%;transform:rotate(-35deg);background:#f4d6cd;width:10px;height:10px;animation-duration:5.4s;animation-delay:-4s"></span><span class="pt" style="left:22%;top:36%;transform:rotate(25deg);background:#eec0b3;width:10px;height:10px;opacity:.85;animation-duration:5.1s;animation-delay:-1.2s"></span><span class="pt" style="right:20%;top:46%;transform:rotate(-40deg);background:#f0d394;width:10px;height:10px;opacity:.85;animation-duration:5.7s;animation-delay:-2.8s"></span><span class="pt" style="left:46%;top:57%;transform:rotate(55deg);background:#eec0b3;width:10px;height:10px;opacity:.85;animation-duration:4.9s;animation-delay:-0.6s"></span><span class="pt" style="right:34%;top:72%;transform:rotate(-20deg);background:#f0d394;width:10px;height:10px;opacity:.85;animation-duration:5.3s;animation-delay:-3.3s"></span>
+  <span class="pt" style="left:12%;top:22%;transform:rotate(20deg);background:#f4d6cd;width:12px;height:12px;animation-duration:4.5s;animation-delay:0s"></span><span class="pt" style="right:14%;top:14%;transform:rotate(-30deg);background:#cfe0f3;width:12px;height:12px;animation-duration:5.5s;animation-delay:-2s"></span><span class="pt" style="right:10%;bottom:18%;transform:rotate(60deg);background:#f4d6cd;width:12px;height:12px;animation-duration:5s;animation-delay:-3s"></span><span class="pt" style="left:8%;bottom:26%;transform:rotate(-10deg);background:#cfe0f3;width:12px;height:12px;animation-duration:6s;animation-delay:-1s"></span><span class="pt" style="left:30%;top:8%;transform:rotate(40deg);background:#f4d6cd;width:9px;height:9px;animation-duration:5.2s;animation-delay:-1.5s"></span><span class="pt" style="right:30%;top:40%;transform:rotate(-50deg);background:#cfe0f3;width:8px;height:8px;animation-duration:4.8s;animation-delay:-3.5s"></span><span class="pt" style="left:5%;top:52%;transform:rotate(15deg);background:#f4d6cd;width:10px;height:10px;animation-duration:5.8s;animation-delay:-2.5s"></span><span class="pt" style="right:5%;top:60%;transform:rotate(75deg);background:#cfe0f3;width:9px;height:9px;animation-duration:4.6s;animation-delay:-0.8s"></span><span class="pt" style="left:38%;bottom:8%;transform:rotate(-35deg);background:#f4d6cd;width:10px;height:10px;animation-duration:5.4s;animation-delay:-4s"></span><span class="pt" style="left:22%;top:36%;transform:rotate(25deg);background:#eec0b3;width:10px;height:10px;opacity:.85;animation-duration:5.1s;animation-delay:-1.2s"></span><span class="pt" style="right:20%;top:46%;transform:rotate(-40deg);background:#a9c4e6;width:10px;height:10px;opacity:.85;animation-duration:5.7s;animation-delay:-2.8s"></span><span class="pt" style="left:46%;top:57%;transform:rotate(55deg);background:#eec0b3;width:10px;height:10px;opacity:.85;animation-duration:4.9s;animation-delay:-0.6s"></span><span class="pt" style="right:34%;top:72%;transform:rotate(-20deg);background:#a9c4e6;width:10px;height:10px;opacity:.85;animation-duration:5.3s;animation-delay:-3.3s"></span>
   <p class="lbl">INVITATION</p>
   <p class="script">Spring Day</p>
   <p class="greet it rv" data-k="greeting"></p>
