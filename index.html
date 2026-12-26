@@ -148,14 +148,20 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 </section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0 -8px}
-.grid button,.grid div{position:relative;aspect-ratio:3/4;border:0;padding:0;background:var(--bg2);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.grid div:nth-child(even){background:var(--chip)}
-.grid div span{font-family:'Gowun Batang',serif;font-style:italic;font-size:12px;color:var(--soft)}
-.grid img{width:100%;height:100%;object-fit:cover}
-.grid .more{position:absolute;inset:0;background:rgba(40,36,32,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:400 26px/1.2 Lato,sans-serif}
-.grid .more small{font-size:12px;letter-spacing:.2em;margin-top:6px}
-.gnote{font-size:13px;color:var(--soft);margin-top:18px}
+.gv{position:relative;margin:0 -8px}
+.gv-main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/4;background:var(--bg2);border-radius:4px}
+.gv-main::-webkit-scrollbar{display:none}
+.gv-main figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center}
+.gv-main img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.gv-nav{position:absolute;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:rgba(255,255,255,.78);border:0;color:#4a3f2e;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.gv-nav.p{left:10px}.gv-nav.n{right:10px}
+.gv-ct{position:absolute;right:12px;bottom:12px;background:rgba(20,15,12,.5);color:#fff;font:400 12px Lato,sans-serif;letter-spacing:.12em;padding:4px 11px;border-radius:999px}
+.gv-thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -8px 0;padding:3px 8px}
+.gv-thumbs::-webkit-scrollbar{display:none}
+.gv-thumbs button{flex:0 0 60px;height:80px;padding:0;border:0;border-radius:3px;overflow:hidden;opacity:.45;outline:2px solid transparent;outline-offset:-2px;transition:opacity .25s,outline-color .25s;background:var(--bg2)}
+.gv-thumbs button.on{opacity:1;outline-color:var(--tan)}
+.gv-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.gnote{font-size:13px;color:var(--soft);margin-top:16px}
 .lb{position:fixed;inset:0;z-index:40;background:rgba(15,11,9,.97);display:none}
 .lb.on{display:block}
 .lb .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -169,8 +175,14 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 </style>
 <section id="gallery" class="obs">
   <p class="lbl">GALLERY</p>
-  <div class="grid rv" id="grid"></div>
-  <p class="gnote it" id="gnote"></p>
+  <div class="gv rv">
+    <div class="gv-main" id="gvMain" tabindex="0" aria-label="웨딩 사진, 좌우로 넘겨 보세요"></div>
+    <button class="gv-nav p" id="gvP" aria-label="이전 사진">‹</button>
+    <button class="gv-nav n" id="gvN" aria-label="다음 사진">›</button>
+    <span class="gv-ct" id="gvCt"></span>
+  </div>
+  <div class="gv-thumbs" id="gvThumbs"></div>
+  <p class="gnote it">사진을 누르면 크게 볼 수 있어요</p>
 </section>
 <div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기">
   <button class="x" id="lbX" aria-label="닫기">×</button>
@@ -398,16 +410,26 @@ const days = Math.round((wed - today) / 864e5);
 $('#dday').innerHTML = days > 0 ? `${esc(INFO.bride)} ♥ ${esc(INFO.groomNick)}의 결혼식이 <strong>${days}일</strong> 남았습니다`
   : days === 0 ? '오늘, 저희 결혼합니다' : '저희, 결혼했습니다. 감사합니다';
 
-const ph = INFO.photos, SHOW = 9;
-let g = '';
-for (let i = 0; i < SHOW; i++) {
-  if (ph[i]) {
-    const extra = i === SHOW - 1 && ph.length > SHOW ? `<span class="more">+${ph.length - SHOW}<small>MORE</small></span>` : '';
-    g += `<button data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="t/${esc(ph[i])}" alt="" loading="lazy">${extra}</button>`;
-  } else g += '<div><span>Photo</span></div>';
-}
-$('#grid').innerHTML = g;
-$('#gnote').textContent = ph.length < SHOW ? '웨딩 사진은 곧 채워질 예정입니다' : '사진을 누르면 크게 볼 수 있어요';
+const ph = INFO.photos;
+const gm = $('#gvMain'), gth = $('#gvThumbs');
+gm.innerHTML = ph.map((s, i) => `<figure><img src="${esc(s)}" alt="웨딩 사진 ${i+1}" data-i="${i}"${i > 1 ? ' loading="lazy"' : ''}></figure>`).join('');
+gth.innerHTML = ph.map((s, i) => `<button data-i="${i}" aria-label="사진 ${i+1} 보기"><img src="t/${esc(s)}" alt="" loading="lazy"></button>`).join('');
+let gi = -1;
+const gset = i => {
+  if (i === gi) return; gi = i;
+  $('#gvCt').textContent = `${i + 1} / ${ph.length}`;
+  [...gth.children].forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i); });
+  const tb = gth.children[i];
+  if (tb) { const left = tb.getBoundingClientRect().left - gth.getBoundingClientRect().left + gth.scrollLeft - (gth.clientWidth - tb.offsetWidth) / 2; gth.scrollTo({ left, behavior: 'smooth' }); }
+};
+const ggo = i => { i = (i + ph.length) % ph.length; gm.scrollTo({ left: i * gm.clientWidth, behavior: 'smooth' }); gset(i); };
+let gtm;
+gm.addEventListener('scroll', () => { clearTimeout(gtm); gtm = setTimeout(() => gset(Math.round(gm.scrollLeft / gm.clientWidth)), 80); }, { passive: true });
+$('#gvP').onclick = () => ggo(gi - 1);
+$('#gvN').onclick = () => ggo(gi + 1);
+gth.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) ggo(+b.dataset.i); });
+gm.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') ggo(gi - 1); if (e.key === 'ArrowRight') ggo(gi + 1); });
+gset(0);
 const lb = $('#lb'), track = $('#track');
 track.innerHTML = ph.map((s, i) => `<figure><img src="${esc(s)}" alt="웨딩 사진 ${i+1}" loading="lazy"></figure>`).join('');
 const cur = () => Math.round(track.scrollLeft / track.clientWidth);
@@ -415,7 +437,7 @@ const setCt = () => { $('#lbCt').textContent = `${cur() + 1} / ${ph.length}`; };
 const go = i => { const f = track.children[Math.max(0, Math.min(ph.length - 1, i))]; if (f) f.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); };
 const openLb = i => { lb.classList.add('on'); document.body.style.overflow = 'hidden'; track.scrollLeft = track.clientWidth * i; setCt(); };
 const closeLb = () => { lb.classList.remove('on'); document.body.style.overflow = ''; };
-$('#grid').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) openLb(+b.dataset.i); });
+gm.addEventListener('click', e => { const im = e.target.closest('img[data-i]'); if (im) openLb(+im.dataset.i); });
 track.addEventListener('scroll', setCt);
 $('#lbX').onclick = closeLb; $('#lbP').onclick = () => go(cur() - 1); $('#lbN').onclick = () => go(cur() + 1);
 document.addEventListener('keydown', e => {
