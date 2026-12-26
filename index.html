@@ -317,6 +317,12 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .pills .btn,.pills button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:999px;background:var(--chip);border:1px solid var(--edge);font-size:14px;font-style:italic;font-weight:700}
 .pills small{font-size:12px;opacity:.7;font-style:normal}
 .way{margin-top:64px}
+.way.sh{margin:44px -6px 0;padding:30px 18px 22px;border:1.5px solid color-mix(in srgb,var(--tan) 55%,transparent);border-radius:16px;background:color-mix(in srgb,#fff 70%,var(--bg));box-shadow:0 6px 22px color-mix(in srgb,var(--tan) 16%,transparent)}
+.sh-badge{display:inline-block;margin-bottom:14px!important;padding:5px 14px;border-radius:999px;background:var(--tan);color:#fff!important;font:700 13px/1.4 'Gowun Batang',serif!important;letter-spacing:.04em}
+.way .sh-where{font-size:21px;color:var(--ink);line-height:1.5;margin-bottom:6px}
+.way .sh-where b{color:#3a6799}
+.way.sh .times div{background:color-mix(in srgb,var(--tan) 12%,#fff)}
+.way.sh .times b{font-weight:700}
 .way .script{font-size:34px;color:var(--ink);line-height:1.1}
 .way .kt{font:700 12px/1 Lato,sans-serif;letter-spacing:.28em;color:var(--tan);margin:10px 0 18px}
 .way p{font-size:16px;color:var(--soft);line-height:1.9}
@@ -336,7 +342,42 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
   <p class="ven">Maison d'Italie</p>
   <p class="vaddr it"><span data-k="address"></span><br><span data-k="address2"></span></p>
 
-  <div class="mapbox rv">
+  <div class="way sh rv">
+    <p class="sh-badge">가장 편하게 오시는 방법</p>
+    <p class="script">Shuttle Bus</p>
+    <p class="kt">셔틀버스 (무료)</p>
+    <p class="sh-where">수서역 <b>3호선 6번 출구</b></p>
+    <p class="it">출구 앞에서 안내요원의 도움을 받아<br>탑승하실 수 있습니다.</p>
+    <div class="times">
+      <div><small>FIRST</small><b id="tFirst"></b></div>
+      <div><small>INTERVAL</small><b>10~15분</b></div>
+      <div><small>LAST</small><b id="tLast"></b></div>
+    </div>
+    <div class="mapbox">
+      <svg viewBox="0 0 340 190" role="img" aria-label="셔틀 타는 곳: 수서역 3호선 6번 출구로 나와 나오는 방향으로 7미터 직진하면 메종디탈리 셔틀 타는 곳이 있습니다">
+        <rect x="0" y="118" width="340" height="26" style="fill:color-mix(in srgb,var(--ink) 12%,transparent)"/>
+        <polygon points="40,118 340,36 340,60 120,118" style="fill:color-mix(in srgb,var(--ink) 12%,transparent)"/>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--tan)"/></marker></defs>
+        <path d="M322 136 L110 107" stroke="var(--tan)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
+        <text class="k" x="200" y="38" text-anchor="middle">6번 출구 나오는 방향으로</text>
+        <text class="k" x="200" y="56" text-anchor="middle" style="font-size:15px;font-weight:700">7M 직진</text>
+        <text class="t" x="94" y="72" text-anchor="middle" style="font-size:12px">메종디탈리</text>
+        <text class="t" x="94" y="86" text-anchor="middle" style="font-size:12px">셔틀 타는 곳</text>
+        <path d="M88 92 h12 l-6 9z" fill="var(--tan)"/>
+        <text x="306" y="86" text-anchor="middle">수서역 3호선</text>
+        <text x="306" y="100" text-anchor="middle">6번 출구</text>
+        <path d="M300 104 h12 l-6 9z" fill="var(--soft)"/>
+        <path d="M219 160 h12 l-6 -9z" fill="var(--soft)"/><text x="225" y="174" text-anchor="middle">버스 정류장</text>
+        <path d="M279 160 h12 l-6 -9z" fill="var(--soft)"/><text x="285" y="174" text-anchor="middle">안내요원</text><text x="285" y="187" text-anchor="middle">배치 자리</text>
+      </svg>
+      <p class="mapcap it">셔틀버스 타는 위치 · 수서역 3호선 6번 출구</p>
+    </div>
+  </div>
+
+  <div class="way rv">
+    <p class="script">Map</p>
+    <p class="kt">지도 · 길찾기</p>
+  <div class="mapbox">
     <svg viewBox="0 0 340 300" role="img" aria-label="약도: 수서역에서 남쪽으로 내려와 성남시청 방향으로 꺾으면 메종디탈리가 있습니다">
       <path class="rd2" d="M14 112 L112 196"/>
       <path class="rd2" d="M112 196 L170 288"/>
@@ -366,35 +407,6 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
     <a class="btn it" id="kakao" href="#">카카오맵 <small>↗</small></a>
     <button data-copy="address">주소 복사</button>
   </div>
-
-  <div class="way rv">
-    <p class="script">Shuttle Bus</p>
-    <p class="kt">셔틀버스 (무료)</p>
-    <p class="it">수서역 <b>3호선 6번 출구</b> 앞에서<br>안내요원의 도움을 받아 탑승하실 수 있습니다.</p>
-    <div class="times">
-      <div><small>FIRST</small><b id="tFirst"></b></div>
-      <div><small>INTERVAL</small><b>10~15분</b></div>
-      <div><small>LAST</small><b id="tLast"></b></div>
-    </div>
-    <div class="mapbox">
-      <svg viewBox="0 0 340 190" role="img" aria-label="셔틀 타는 곳: 수서역 3호선 6번 출구로 나와 나오는 방향으로 7미터 직진하면 메종디탈리 셔틀 타는 곳이 있습니다">
-        <rect x="0" y="118" width="340" height="26" style="fill:color-mix(in srgb,var(--ink) 12%,transparent)"/>
-        <polygon points="40,118 340,36 340,60 120,118" style="fill:color-mix(in srgb,var(--ink) 12%,transparent)"/>
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--tan)"/></marker></defs>
-        <path d="M322 136 L110 107" stroke="var(--tan)" stroke-width="1.6" fill="none" marker-end="url(#ah)"/>
-        <text class="k" x="200" y="38" text-anchor="middle">6번 출구 나오는 방향으로</text>
-        <text class="k" x="200" y="56" text-anchor="middle" style="font-size:15px;font-weight:700">7M 직진</text>
-        <text class="t" x="94" y="72" text-anchor="middle" style="font-size:12px">메종디탈리</text>
-        <text class="t" x="94" y="86" text-anchor="middle" style="font-size:12px">셔틀 타는 곳</text>
-        <path d="M88 92 h12 l-6 9z" fill="var(--tan)"/>
-        <text x="306" y="86" text-anchor="middle">수서역 3호선</text>
-        <text x="306" y="100" text-anchor="middle">6번 출구</text>
-        <path d="M300 104 h12 l-6 9z" fill="var(--soft)"/>
-        <path d="M219 160 h12 l-6 -9z" fill="var(--soft)"/><text x="225" y="174" text-anchor="middle">버스 정류장</text>
-        <path d="M279 160 h12 l-6 -9z" fill="var(--soft)"/><text x="285" y="174" text-anchor="middle">안내요원</text><text x="285" y="187" text-anchor="middle">배치 자리</text>
-      </svg>
-      <p class="mapcap it">셔틀버스 타는 위치 · 수서역 3호선 6번 출구</p>
-    </div>
   </div>
 
   <div class="way rv">
