@@ -1118,7 +1118,7 @@ drawStrip($('#mmThumb'), SEG);
 /* ===== guestbook ===== */
 let entries = [], loaded = false;
 const slot = k => [40 + k * 24, k % 2 ? 104 : 80];
-const widthFor = n => Math.max(SEG * 2, Math.ceil((40 + n * 24 + 90) / SEG) * SEG);
+const widthFor = n => Math.max(SEG * 4, Math.ceil((40 + n * 24 + 90) / SEG) * SEG);
 const setCount = () => document.querySelectorAll('.mm-total').forEach(e => e.textContent = entries.length);
 const mkWho = (e, tag) => {
   const w = document.createElement(tag); w.className = 'mm-who';
