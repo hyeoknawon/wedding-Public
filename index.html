@@ -141,6 +141,30 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .dday{margin-top:36px;font-size:16px;color:var(--soft)}
 .dday strong{color:var(--tan);font-weight:400;font-size:19px}
 </style>
+<style>
+.rvs{position:relative;height:250vh}
+.rvs .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px 20px}
+.rvs .cap{position:relative;height:92px;width:100%}
+.rvs .cap div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rvs .cap .script{font-size:38px;line-height:1.1;color:var(--tan)}
+.rvs .cap small{font-size:14px;color:var(--soft);font-style:italic}
+.rvs .frame{position:relative;width:min(100%,360px);aspect-ratio:2/3;max-height:calc(100vh - 200px);border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(46,59,76,.15)}
+.rvs .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rvs .frame .b{opacity:0;transform:scale(1.04)}
+.rvs .bar{width:120px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--tan) 25%,transparent);margin:16px auto 0;overflow:hidden}
+.rvs .bar i{display:block;height:100%;width:0;background:var(--tan)}
+</style>
+<section class="rvs" id="rvs" aria-label="어린 시절 사진에서 지금 사진으로 바뀌는 장면">
+  <div class="pin">
+    <div class="cap">
+      <div class="c1"><span class="script">Once upon a time</span><small>어릴 적 우리</small></div>
+      <div class="c2" style="opacity:0"><span class="script">And now, us</span><small>그리고 지금, 우리</small></div>
+    </div>
+    <div class="frame"><img class="a" src="hide.jpg" alt="어린 시절 사진으로 얼굴을 가린 두 사람" loading="lazy"><img class="b" src="reveal.jpg" alt="어린 시절 사진 옆으로 얼굴을 드러내고 웃는 두 사람" loading="lazy"></div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
 <section id="date" class="obs">
   <p class="script bigdate rv" id="bigDate"></p>
   <p class="sub it rv" id="dateSub"></p>
@@ -598,6 +622,21 @@ const close = () => { qz.classList.remove('on'); document.body.style.overflow = 
 $('#qzOpen').onclick = open; $('#qzX').onclick = close;
 qz.addEventListener('click', e => { if (e.target === qz) close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && qz.classList.contains('on')) close(); });
+}
+{
+const rv = document.getElementById('rvs'), ra = rv.querySelector('.a'), rb = rv.querySelector('.b'), r1 = rv.querySelector('.c1'), r2 = rv.querySelector('.c2'), rbar = rv.querySelector('.bar i');
+const ease = t => t * t * (3 - 2 * t);
+const rvScroll = () => {
+  const r = rv.getBoundingClientRect(), span = rv.offsetHeight - innerHeight;
+  if (r.bottom < -100 || r.top > innerHeight + 100) return;
+  const p = Math.min(1, Math.max(0, -r.top / span));
+  const t = ease(Math.min(1, Math.max(0, (p - 0.2) / 0.55)));
+  rb.style.opacity = t; rb.style.transform = `scale(${1.04 - 0.04 * t})`; ra.style.transform = `scale(${1 + 0.04 * t})`;
+  r1.style.opacity = 1 - t; r2.style.opacity = t;
+  r1.style.transform = `translateY(${-10 * t}px)`; r2.style.transform = `translateY(${10 * (1 - t)}px)`;
+  rbar.style.width = (p * 100) + '%';
+};
+addEventListener('scroll', rvScroll, { passive: true }); addEventListener('resize', rvScroll); rvScroll();
 }
 const toast = $('#toast'); let tt;
 const show = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1900); };
