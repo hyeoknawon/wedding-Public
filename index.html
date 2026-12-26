@@ -315,11 +315,60 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .acc .row small{display:block;color:var(--soft);font-size:13px}
 .acc .row button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:none;border:1px solid var(--edge);font:400 12px Lato,sans-serif;letter-spacing:.1em}
 </style>
+<style>
+.qz-open{margin-top:56px;padding:30px 20px;border:1px solid color-mix(in srgb,var(--tan) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.qz-open .script{font-size:34px;color:var(--tan);line-height:1.1}
+.qz-open p.d{font-size:15px;color:var(--soft);margin:10px 0 20px}
+.qz-btn{min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--tan);color:#fff;font:700 15px 'Gowun Batang',serif;letter-spacing:.04em}
+.qz{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(30,24,20,.55)}
+.qz.on{display:flex}
+.qz-card{position:relative;width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;border-radius:18px;background:var(--bg);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.qz-bg{position:absolute;inset:0;background:url(main.jpg) center 30%/cover;opacity:.16;filter:blur(1px);pointer-events:none}
+.qz-in{position:relative;padding:44px 24px 28px;text-align:center;min-height:460px;display:flex;flex-direction:column}
+.qz-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--ink);z-index:2}
+.qz-dots{display:flex;justify-content:center;gap:6px;margin-bottom:26px}
+.qz-dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.qz-dots i.on{background:var(--tan);width:20px;border-radius:4px}
+.qz-q{font-family:'Pinyon Script',cursive;font-size:40px;color:var(--tan);line-height:1}
+.qz-t{font-size:19px;font-weight:700;line-height:1.6;margin:12px 0 26px;word-break:keep-all}
+.qz-opts{display:grid;gap:10px;text-align:left}
+.qz-opts button{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border-radius:12px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 85%,transparent);font:inherit;font-size:16px;color:var(--ink);transition:background .2s,border-color .2s}
+.qz-opts button b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Lato,sans-serif;background:color-mix(in srgb,var(--tan) 18%,transparent);color:var(--tan)}
+.qz-opts button.sel{border-color:var(--tan);background:color-mix(in srgb,var(--tan) 14%,var(--bg))}
+.qz-opts button.sel b{background:var(--tan);color:#fff}
+.qz-back{margin-top:auto;padding-top:18px;background:none;border:0;font:inherit;font-size:14px;color:var(--soft);min-height:44px}
+.qz-form{display:grid;gap:14px;text-align:left;margin-top:6px}
+.qz-form label{font-size:14px;color:var(--soft)}
+.qz-form input{width:100%;min-height:50px;margin-top:6px;padding:0 14px;border-radius:10px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 90%,transparent);font:inherit;font-size:16px;color:var(--ink)}
+.qz-form input:focus{outline:2px solid var(--tan);outline-offset:1px}
+.qz-err{min-height:20px;font-size:13px;color:#c0605a;text-align:center}
+.qz-note{font-size:12px;color:var(--soft);text-align:center;line-height:1.6}
+.qz-score{font-size:22px;font-weight:700;margin:8px 0 4px}
+.qz-score em{font-style:normal;color:#c9776a;font-size:30px}
+.qz-res{display:grid;gap:10px;text-align:left;margin:22px 0}
+.qz-res div{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--edge);font-size:14px;line-height:1.6}
+.qz-res .ok{border-color:color-mix(in srgb,var(--tan) 60%,transparent)}
+.qz-res small{display:block;color:var(--soft)}
+.qz-res strong{color:var(--tan)}
+.qz-thanks{font-size:16px;line-height:1.9;color:var(--ink)}
+</style>
 <section id="account" class="acct obs">
   <p class="lbl">ACCOUNT</p>
   <p class="intro it">마음 전하실 곳</p>
   <div class="acc rv" id="acc"></div>
+  <div class="qz-open rv">
+    <p class="script">Quiz</p>
+    <p class="d it">저희에 대해 얼마나 알고 계신가요?</p>
+    <button class="qz-btn" id="qzOpen">신랑 신부 퀴즈 풀기</button>
+  </div>
 </section>
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="신랑 신부 퀴즈">
+  <div class="qz-card">
+    <div class="qz-bg"></div>
+    <button class="qz-x" id="qzX" aria-label="퀴즈 닫기">×</button>
+    <div class="qz-in" id="qzIn"></div>
+  </div>
+</div>
 
 <style>
 .share{background:var(--bg2);padding-top:40px}
@@ -365,6 +414,14 @@ const INFO = {
   groomParents: { father: '전병운', mother: '이형민', rel: '아들' },
   brideParents: { father: '박해인', mother: '김선경', rel: '딸' },
   photos: ['g03.jpg', 'g04.jpg', 'g06.jpg', 'g08.jpg', 'g07.jpg', 'main.jpg', 'g02.jpg', 'g10.jpg', 'g09.jpg', 'g11.jpg'],
+  quiz: {
+    // 구글 시트 Apps Script 웹 앱 주소 (응답 저장용)
+    endpoint: '',
+    questions: [
+      { q: '우리가 처음 본 영화 이름은?', opts: ['닥터 스트레인지', '분노의 질주', '겨울 왕국', '모아나'], answer: null },
+      { q: '결혼식 날은 우리가 만난 지 며칠째일까요?', opts: ['3780일', '3781일', '3782일', '3783일'], answer: null }
+    ]
+  },
   accounts: {
     '신랑측 계좌번호': [
       { who: '신랑 전혁', bank: '신한은행', num: '110-408-823581' },
@@ -471,6 +528,73 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('.obs').forEach(s => { s.classList.add('pre'); io.observe(s); });
 }
 
+{
+const QZ = INFO.quiz, qs = QZ.questions;
+const qz = $('#qz'), qin = $('#qzIn');
+let step = 0, picks = [], sent = false;
+const dots = () => `<div class="qz-dots">${qs.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}<i class="${step === qs.length ? 'on' : ''}"></i></div>`;
+const showQ = () => {
+  const q = qs[step];
+  qin.innerHTML = dots() + `<p class="qz-q">Q${step + 1}.</p><p class="qz-t">${esc(q.q)}</p>
+    <div class="qz-opts">${q.opts.map((o, i) => `<button data-o="${i}" class="${picks[step] === i ? 'sel' : ''}"><b>${i + 1}</b>${esc(o)}</button>`).join('')}</div>
+    ${step ? '<button class="qz-back" data-back>‹ 이전 문제</button>' : ''}`;
+};
+const showForm = () => {
+  qin.innerHTML = dots() + `<p class="qz-q">Last.</p><p class="qz-t">누가 풀었는지 알려주세요</p>
+    <form class="qz-form" id="qzForm" novalidate>
+      <label>이름<input id="qzName" autocomplete="name" placeholder="홍길동" maxlength="20"></label>
+      <label>전화번호<input id="qzPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" maxlength="13"></label>
+      <p class="qz-err" id="qzErr"></p>
+      <button class="qz-btn" id="qzSend">제출하고 결과 보기</button>
+      <p class="qz-note">입력하신 정보는 신랑 · 신부만 볼 수 있어요.</p>
+    </form>
+    <button class="qz-back" data-back>‹ 이전 문제</button>`;
+  const ph = $('#qzPhone');
+  ph.addEventListener('input', () => { const d = ph.value.replace(/\D/g, '').slice(0, 11); ph.value = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d; $('#qzErr').textContent = ''; });
+  $('#qzName').addEventListener('input', () => { $('#qzErr').textContent = ''; });
+  $('#qzForm').addEventListener('submit', submit);
+};
+const scoreOf = () => qs.reduce((n, q, i) => n + (q.answer != null && picks[i] === q.answer - 1 ? 1 : 0), 0);
+const showResult = () => {
+  const sc = scoreOf();
+  const known = qs.every(q => q.answer != null);
+  qin.innerHTML = `<p class="qz-q">Thank you</p>${known ? `<p class="qz-score">${qs.length}문제 중 <em>${sc}</em>개 정답!</p>` : ''}
+    <div class="qz-res">${qs.map((q, i) => {
+      const ok = q.answer != null && picks[i] === q.answer - 1;
+      return q.answer == null ? `<div><small>Q${i + 1}. ${esc(q.q)}</small>내 답 ${esc(q.opts[picks[i]])}</div>` : `<div class="${ok ? 'ok' : ''}"><small>Q${i + 1}. ${esc(q.q)}</small>정답 <strong>${esc(q.opts[q.answer - 1])}</strong> · 내 답 ${esc(q.opts[picks[i]])} ${ok ? '⭕' : '❌'}</div>`;
+    }).join('')}</div>
+    <p class="qz-thanks it">퀴즈에 참여해 주셔서 감사합니다.<br>3월 27일, 꼭 뵙고 인사드릴게요!</p>
+    <button class="qz-btn" style="margin-top:22px" data-close>닫기</button>`;
+};
+async function submit(e) {
+  e.preventDefault();
+  if (sent) return;
+  const name = $('#qzName').value.trim(), phone = $('#qzPhone').value.trim();
+  if (!name) { $('#qzErr').textContent = '이름을 입력해 주세요'; $('#qzName').focus(); return; }
+  if (!/^01\d-?\d{3,4}-?\d{4}$/.test(phone)) { $('#qzErr').textContent = '전화번호를 확인해 주세요 (예: 010-1234-5678)'; $('#qzPhone').focus(); return; }
+  const btn = $('#qzSend'); btn.disabled = true; btn.textContent = '보내는 중…';
+  const data = { name, phone, score: `${scoreOf()} / ${qs.length}`, answers: qs.map((q, i) => `Q${i + 1} ${q.opts[picks[i]]}`).join(' | ') };
+  try {
+    if (QZ.endpoint) await fetch(QZ.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    sent = true; showResult();
+  } catch (err) {
+    btn.disabled = false; btn.textContent = '제출하고 결과 보기';
+    $('#qzErr').textContent = '전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요';
+  }
+}
+const render = () => step < qs.length ? showQ() : showForm();
+qin.addEventListener('click', e => {
+  const o = e.target.closest('[data-o]');
+  if (o) { picks[step] = +o.dataset.o; o.classList.add('sel'); setTimeout(() => { step++; render(); }, 280); return; }
+  if (e.target.closest('[data-back]')) { step = Math.max(0, step - 1); render(); return; }
+  if (e.target.closest('[data-close]')) close();
+});
+const open = () => { if (!sent) { step = 0; picks = []; render(); } qz.classList.add('on'); document.body.style.overflow = 'hidden'; $('#qzX').focus(); };
+const close = () => { qz.classList.remove('on'); document.body.style.overflow = ''; $('#qzOpen').focus(); };
+$('#qzOpen').onclick = open; $('#qzX').onclick = close;
+qz.addEventListener('click', e => { if (e.target === qz) close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && qz.classList.contains('on')) close(); });
+}
 const toast = $('#toast'); let tt;
 const show = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1900); };
 const copy = async (text, msg) => {
