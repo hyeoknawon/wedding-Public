@@ -415,6 +415,7 @@ const INFO = {
   brideParents: { father: '박해인', mother: '김선경', rel: '딸' },
   photos: ['g03.jpg', 'g04.jpg', 'g06.jpg', 'g08.jpg', 'g07.jpg', 'main.jpg', 'g02.jpg', 'g10.jpg', 'g09.jpg', 'g11.jpg'],
   quiz: {
+    show: false,   // 퀴즈를 다시 보이게 하려면 true로
     // 구글 시트 Apps Script 웹 앱 주소 (응답 저장용)
     endpoint: 'https://script.google.com/macros/s/AKfycby4z2KHa_BJOqMiGxdFRINVLBem0sOW3eNJpAOZWlFVQOX_YtBV-JPI1DCYyRop7QTRYw/exec',
     questions: [
@@ -530,6 +531,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 {
 const QZ = INFO.quiz, qs = QZ.questions;
+if (QZ.show === false) document.querySelector('.qz-open').hidden = true;
 const qz = $('#qz'), qin = $('#qzIn');
 let step = 0, picks = [], sent = false;
 const dots = () => `<div class="qz-dots">${qs.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}<i class="${step === qs.length ? 'on' : ''}"></i></div>`;
