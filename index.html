@@ -52,7 +52,7 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
 .mm-ttl{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;line-height:1.4;margin:0 2px 6px}
 .mm-ttl b{color:#3f7fbf}
 .mm-ttl span{color:#8a97a8;font-size:11px}
-.mm-thumb{display:block;width:100%;max-width:340px;margin:0 auto;aspect-ratio:170/120;border:1px solid #c9d7e7}
+.mm-tw{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:170/120;border:1px solid #c9d7e7;overflow:hidden}.mm-ti{position:absolute;left:0;top:0;width:340px;height:240px;transform-origin:0 0}.mm-ti>canvas{width:340px;height:240px;display:block}
 .mm-wrap{position:relative;border:1px solid #c9d7e7}
 .mm-wrap::before,.mm-wrap::after{content:'';position:absolute;top:0;bottom:0;width:26px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
 .mm-wrap::before{left:0;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
@@ -493,7 +493,7 @@ button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{ou
     <div class="mm-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="mm-in"><div class="mm-dash">
       <div class="mm-top"><b>♥ 나원 &amp; 혁의 미니룸</b><span>방명록 <span class="mm-cnt mm-total">0</span></span></div>
-      <canvas class="mm-thumb" id="mmThumb" width="170" height="120" aria-hidden="true"></canvas>
+      <div class="mm-tw" id="mmTw" aria-hidden="true"><div class="mm-ti" id="mmTi"><canvas id="mmThumb" width="170" height="120"></canvas></div></div>
       <button class="mm-btn mm-big" id="mmEnter">▶ 미니룸 입장</button>
     </div></div>
   </div>
@@ -1156,7 +1156,6 @@ function drawStrip(cv, RW) {
   }
   ctx.putImageData(img, 0, 0);
 }
-drawStrip($('#mmThumb'), SEG);
 
 /* ===== guestbook ===== */
 let entries = [], loaded = false;
@@ -1168,6 +1167,19 @@ const mkWho = (e, tag) => {
   w.innerHTML = `<span class="mm-bub">${esc(e.m)}</span>`; w.appendChild(charCv(e.c));
   w.insertAdjacentHTML('beforeend', `<span class="mm-nm">${esc(e.n)}</span>`); return w;
 };
+// entry thumbnail: the far end of the hall with the couple and the thank-you sign
+{
+  const FW = ZONE * 2, full = document.createElement('canvas'); drawStrip(full, FW);
+  const t = $('#mmThumb'); t.width = SEG; t.height = RH; t.getContext('2d').drawImage(full, FW - SEG, 0, SEG, RH, 0, 0, SEG, RH);
+  const ti = $('#mmTi');
+  ti.insertAdjacentHTML('beforeend', `<span class="mm-sign" style="left:${(SEG - 66) * 2}px">♥ 와주셔서 감사합니다 ♥</span>`);
+  [['groom', '신랑 전혁', '감사합니다!', SEG - 92], ['bride', '신부 박나원', '감사합니다 ♥', SEG - 40]].forEach(([c, n, m, x]) => {
+    const w = mkWho({ c, n, m }, 'span'); w.classList.add('mm-fix');
+    w.style.cssText = `left:${x * 2}px;top:${84 * 2}px;z-index:84`; ti.appendChild(w);
+  });
+  const fit = () => { const w = $('#mmTw').clientWidth; if (w) ti.style.transform = `scale(${w / 340})`; };
+  fit(); addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe($('#mmTw'));
+}
 const room = $('#mmRoom');
 function render() {
   const list = entries.slice().sort((a, b) => b.t - a.t), RW = widthFor(list.length), st = $('#mmStage');
