@@ -1172,8 +1172,8 @@ const mkWho = (e, tag) => {
   const FW = ZONE * 2, full = document.createElement('canvas'); drawStrip(full, FW);
   const t = $('#mmThumb'); t.width = SEG; t.height = RH; t.getContext('2d').drawImage(full, FW - SEG, 0, SEG, RH, 0, 0, SEG, RH);
   const ti = $('#mmTi');
-  ti.insertAdjacentHTML('beforeend', `<span class="mm-sign" style="left:${(SEG - 66) * 2}px">♥ 와주셔서 감사합니다 ♥</span>`);
-  [['groom', '신랑 전혁', '감사합니다!', SEG - 92], ['bride', '신부 박나원', '감사합니다 ♥', SEG - 40]].forEach(([c, n, m, x]) => {
+  ti.insertAdjacentHTML('beforeend', `<span class="mm-sign" style="left:${(SEG / 2) * 2}px">♥ 와주셔서 감사합니다 ♥</span>`);
+  [['groom', '신랑 전혁', '감사합니다!', SEG / 2 - 26], ['bride', '신부 박나원', '감사합니다 ♥', SEG / 2 + 26]].forEach(([c, n, m, x]) => {
     const w = mkWho({ c, n, m }, 'span'); w.classList.add('mm-fix');
     w.style.cssText = `left:${x * 2}px;top:${84 * 2}px;z-index:84`; ti.appendChild(w);
   });
